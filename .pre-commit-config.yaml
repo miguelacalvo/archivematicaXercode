@@ -1,0 +1,65 @@
+repos:
+- repo: https://github.com/pre-commit/pre-commit-hooks
+  rev: v6.0.0
+  hooks:
+  - id: pretty-format-json
+    args: [--no-ensure-ascii, --autofix]
+    files: |
+      (?x)^(
+        src/archivematica/MCPServer/assets/.*\.json|
+        src/archivematica/(MCPClient|MCPServer|dashboard)/install/.*\.json
+      )
+- repo: https://github.com/astral-sh/ruff-pre-commit
+  rev: v0.15.0
+  hooks:
+  - id: ruff
+    args: [--fix, --exit-non-zero-on-fix]
+  - id: ruff-format
+- repo: https://github.com/adamchainz/django-upgrade
+  rev: "1.29.1"
+  hooks:
+  - id: django-upgrade
+    args: [--target-version, "5.2"]
+- repo: https://github.com/igorshubovych/markdownlint-cli
+  rev: v0.47.0
+  hooks:
+  - id: markdownlint
+    exclude: |
+      (?x)^(
+        ISSUE_TEMPLATE\.md|
+        src/archivematica/dashboard/media/vendor/.*
+      )
+- repo: https://github.com/thlorenz/doctoc
+  rev: v2.2.0
+  hooks:
+  - id: doctoc
+    files: |
+      (?x)^(
+        (CONTRIBUTING|SECURITY).*\.md|
+        hack/README\.md|
+        src/archivematica/(MCPServer|MCPClient|dashboard)/install/README\.md
+      )
+- repo: https://github.com/citation-file-format/cffconvert
+  # Current "2.0.0" git tag does not work because of
+  # https://github.com/citation-file-format/cffconvert/issues/375
+  rev: 054bda51dbe278b3e86f27c890e3f3ac877d616c
+  hooks:
+    - id: validate-cff
+- repo: https://github.com/pre-commit/mirrors-mypy
+  rev: v1.19.1
+  hooks:
+  - id: mypy
+    additional_dependencies:
+    - types-requests
+    - types-python-dateutil
+    - pytest
+- repo: https://github.com/tcort/markdown-link-check
+  rev: v3.14.2
+  hooks:
+  - id: markdown-link-check
+    stages: [manual]
+    args: [--quiet, --config, .markdown-link-check.json]
+    exclude: |
+      (?x)^(
+        src/archivematica/dashboard/media/vendor/.*\.md
+      )

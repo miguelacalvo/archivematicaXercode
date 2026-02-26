@@ -1,0 +1,21 @@
+# Ignore everything
+**
+
+# Include
+!/src/**
+!/pyproject.toml
+!/requirements*
+!/LICENSE
+!/COPYRIGHT
+!/TRADEMARK
+
+# Exclude
+**/*~
+**/*.log
+**/node_modules
+**/Thumbs.db
+**/*.egg-info
+**/__pycache__/
+**/*.py[cod]
+**/.mypy_cache
+**/.ruff_cache
